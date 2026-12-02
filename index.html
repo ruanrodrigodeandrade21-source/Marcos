@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Página biográfica e institucional sobre Marcos Pontes, primeiro astronauta brasileiro.">
+  <title>Marcos Pontes | Biografia</title>
+  <style>
+    :root {
+      --navy: #071b35;
+      --blue: #0b3768;
+      --cyan: #36c5e8;
+      --gold: #f4c45e;
+      --light: #f4f7fb;
+      --text: #17263a;
+      --muted: #64748b;
+      --white: #fff;
+      --shadow: 0 18px 45px rgba(4, 20, 42, .13);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body { font-family: Arial, Helvetica, sans-serif; color: var(--text); line-height: 1.65; background: var(--light); }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, 90%); margin: auto; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(5, 22, 45, .96); backdrop-filter: blur(12px); color: var(--white); box-shadow: 0 5px 22px rgba(0,0,0,.16); }
+    .nav-wrap { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-size: 1.35rem; font-weight: 800; letter-spacing: .5px; }
+    .brand span { color: var(--cyan); }
+    nav { display: flex; align-items: center; gap: 25px; }
+    nav a { font-size: .92rem; color: #e4edf8; transition: color .2s; }
+    nav a:hover, nav a:focus { color: var(--gold); }
+    .menu-toggle { display: none; border: 1px solid #56708e; color: white; background: transparent; padding: 8px 12px; border-radius: 8px; font-size: 1.2rem; cursor: pointer; }
+    .hero { min-height: 610px; display: flex; align-items: center; color: white; background: linear-gradient(90deg, rgba(4,17,37,.96), rgba(5,28,57,.78) 55%, rgba(5,28,57,.25)), url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=2000&q=85') center/cover; }
+    .hero-content { max-width: 720px; padding: 100px 0; }
+    .eyebrow { display: inline-block; color: var(--gold); text-transform: uppercase; letter-spacing: 2px; font-size: .78rem; font-weight: 700; margin-bottom: 18px; }
+    h1 { font-size: clamp(2.8rem, 7vw, 5.4rem); line-height: 1.03; margin-bottom: 22px; }
+    .hero p { max-width: 650px; color: #dce8f5; font-size: 1.12rem; margin-bottom: 32px; }
+    .btn { display: inline-block; background: var(--cyan); color: #06213d; padding: 13px 23px; border-radius: 7px; font-weight: 800; transition: transform .2s, background .2s; }
+    .btn:hover { transform: translateY(-3px); background: #75ddf4; }
+    section { padding: 88px 0; }
+    .section-heading { max-width: 720px; margin-bottom: 38px; }
+    .section-heading .eyebrow { color: #0786b4; margin-bottom: 8px; }
+    h2 { color: var(--navy); font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin-bottom: 14px; }
+    .section-heading p { color: var(--muted); }
+    .bio-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: center; }
+    .portrait { min-height: 440px; border-radius: 18px; overflow: hidden; background: linear-gradient(145deg, #0b3768, #06172e); box-shadow: var(--shadow); position: relative; display: grid; place-items: center; }
+    .portrait img { width: 100%; height: 100%; min-height: 440px; object-fit: cover; position: absolute; inset: 0; }
+    .portrait-note { position: absolute; bottom: 18px; left: 18px; right: 18px; background: rgba(4,19,39,.82); color: white; padding: 12px 15px; border-radius: 9px; font-size: .85rem; }
+    .bio-copy p { color: #526176; margin: 0 0 16px; }
+    .facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; margin-top: 25px; }
+    .fact { padding: 17px; background: white; border-radius: 10px; border-left: 4px solid var(--cyan); box-shadow: 0 8px 22px rgba(8,31,59,.06); }
+    .fact strong { display: block; color: var(--navy); font-size: 1.05rem; }
+    .fact span { color: var(--muted); font-size: .88rem; }
+    .mission { background: #071b35; color: white; }
+    .mission .section-heading h2 { color: white; }
+    .mission .section-heading p { color: #c2d0e1; }
+    .mission .eyebrow { color: var(--gold); }
+    .mission-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 38px; align-items: center; }
+    .mission-image { min-height: 350px; border-radius: 16px; background: url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1200&q=85') center/cover; box-shadow: 0 20px 45px rgba(0,0,0,.25); }
+    .mission-copy p { color: #c2d0e1; margin-bottom: 16px; }
+    .highlight { color: var(--gold); font-weight: 700; }
+    .timeline { display: grid; gap: 20px; border-left: 2px solid #c9d7e7; padding-left: 26px; margin-top: 24px; }
+    .timeline-item { position: relative; }
+    .timeline-item::before { content: ''; position: absolute; left: -34px; top: 8px; width: 14px; height: 14px; border-radius: 50%; background: var(--cyan); border: 3px solid var(--light); }
+    .timeline-item strong { color: var(--navy); display: block; margin-bottom: 3px; }
+    .timeline-item p { color: var(--muted); }
+    .politics { background: #eaf0f7; }
+    .politics-card { background: white; border-radius: 16px; padding: 34px; box-shadow: var(--shadow); }
+    .politics-card p { color: #526176; margin-bottom: 14px; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .contact-card { background: white; border-radius: 14px; padding: 28px; box-shadow: 0 10px 28px rgba(8,31,59,.07); }
+    .contact-card h3 { color: var(--navy); margin-bottom: 9px; }
+    .contact-card p { color: var(--muted); }
+    footer { background: #041326; color: #c2d0e1; padding: 26px 0; text-align: center; font-size: .9rem; }
+    footer span { color: var(--cyan); font-weight: 700; }
+    @media (max-width: 800px) {
+      .menu-toggle { display: block; }
+      nav { display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 20px 5%; background: #05162d; flex-direction: column; align-items: flex-start; gap: 16px; }
+      nav.open { display: flex; }
+      .bio-grid, .mission-grid, .contact-grid { grid-template-columns: 1fr; }
+      .portrait, .portrait img { min-height: 350px; }
+      section { padding: 66px 0; }
+      .hero { min-height: 560px; }
+    }
+    @media (max-width: 480px) {
+      .facts { grid-template-columns: 1fr; }
+      .politics-card { padding: 23px; }
+      .hero-content { padding: 75px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="#inicio">MARCOS <span>PONTES</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <nav id="mainNav" aria-label="Menu principal">
+        <a href="#inicio">Início</a>
+        <a href="#biografia">Biografia</a>
+        <a href="#missao">Missão Centenário</a>
+        <a href="#carreira">Carreira Política</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">Ciência • Tecnologia • Exploração espacial</span>
+          <h1>Marcos Pontes</h1>
+          <p>Engenheiro, piloto, astronauta e figura pública brasileira. Sua trajetória ficou marcada por uma conquista histórica: tornar-se o primeiro brasileiro a viajar ao espaço.</p>
+          <a class="btn" href="#biografia">Conheça sua história</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="biografia">
+      <div class="container bio-grid">
+        <div class="portrait">
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=85" alt="Imagem ilustrativa do planeta Terra vista do espaço">
+          <div class="portrait-note">Uma trajetória brasileira ligada à aviação, à ciência e à exploração espacial.</div>
+        </div>
+        <div class="bio-copy">
+          <div class="section-heading">
+            <span class="eyebrow">Biografia</span>
+            <h2>Uma história que alcançou o espaço</h2>
+          </div>
+          <p>Marcos Cesar Pontes nasceu em Bauru, no estado de São Paulo, em 11 de março de 1963. Desde jovem, desenvolveu interesse pela aviação e pela área tecnológica, ingressando na Força Aérea Brasileira e construindo carreira como piloto e engenheiro.</p>
+          <p>Em 1998, foi selecionado pela Agência Espacial Brasileira para integrar o programa de astronautas da NASA. Após anos de treinamento, participou da Missão Centenário, tornando-se o primeiro brasileiro a ir ao espaço, em março de 2006.</p>
+          <p>Depois da missão, continuou atuando em atividades relacionadas à educação, ciência, tecnologia e vida pública.</p>
+          <div class="facts">
+            <div class="fact"><strong>11/03/1963</strong><span>Data de nascimento</span></div>
+            <div class="fact"><strong>Bauru – SP</strong><span>Cidade natal</span></div>
+            <div class="fact"><strong>2006</strong><span>Viagem ao espaço</span></div>
+            <div class="fact"><strong>Engenheiro e piloto</strong><span>Formação e carreira</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mission" id="missao">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Conquista histórica</span>
+          <h2>Missão Centenário</h2>
+          <p>Um marco para a participação brasileira na exploração espacial.</p>
+        </div>
+        <div class="mission-grid">
+          <div class="mission-image" role="img" aria-label="Imagem ilustrativa da Terra vista do espaço"></div>
+          <div class="mission-copy">
+            <p>Em <span class="highlight">30 de março de 2006</span>, Marcos Pontes viajou à Estação Espacial Internacional a bordo da nave russa Soyuz TMA-8. A missão recebeu o nome de Centenário em referência aos cem anos do voo do 14-Bis, de Santos Dumont.</p>
+            <p>Durante aproximadamente dez dias no espaço, Pontes participou de experimentos científicos preparados por instituições brasileiras, envolvendo áreas como biologia, física e observação de fenômenos em microgravidade.</p>
+            <p>A missão representou um momento simbólico para a ciência e para a tecnologia do Brasil, além de inspirar estudantes interessados em seguir carreiras científicas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="carreira">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Vida profissional</span>
+          <h2>Carreira e atuação política</h2>
+          <p>Da carreira militar e espacial à participação na vida pública brasileira.</p>
+        </div>
+        <div class="politics-card">
+          <p>Ao longo de sua carreira, Marcos Pontes atuou como piloto da Força Aérea Brasileira, engenheiro, astronauta e palestrante. Também se dedicou à divulgação científica e a iniciativas de incentivo à educação e à inovação.</p>
+          <p>Em 2019, assumiu o cargo de ministro da Ciência, Tecnologia, Inovações e Comunicações, função que exerceu até 2022. Em 2023, tomou posse como senador da República por São Paulo.</p>
+          <div class="timeline">
+            <div class="timeline-item"><strong>1981 – Ingresso na carreira militar</strong><p>Iniciou sua formação na Força Aérea Brasileira.</p></div>
+            <div class="timeline-item"><strong>1998 – Seleção para astronauta</strong><p>Foi escolhido para integrar o programa espacial.</p></div>
+            <div class="timeline-item"><strong>2006 – Missão Centenário</strong><p>Tornou-se o primeiro brasileiro a viajar ao espaço.</p></div>
+            <div class="timeline-item"><strong>2019 a 2022 – Ministro</strong><p>Comandou a pasta federal de Ciência, Tecnologia e Inovações.</p></div>
+            <div class="timeline-item"><strong>2023 – Senador</strong><p>Assumiu mandato no Senado Federal representando São Paulo.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Informações</span>
+          <h2>Contato e referências institucionais</h2>
+          <p>Espaço informativo sobre a atuação pública e institucional de Marcos Pontes.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Atuação institucional</h3>
+            <p>Senado Federal — Praça dos Três Poderes, Brasília (DF), Brasil.</p>
+          </div>
+          <div class="contact-card">
+            <h3>Sobre esta página</h3>
+            <p>Este site é um trabalho biográfico e informativo. Não representa um canal oficial de comunicação de Marcos Pontes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Página biográfica sobre <span>Marcos Pontes</span> — conteúdo informativo.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
+    });
+
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Abrir menu');
+      });
+    });
+  </script>
+</body>
+</html>
